@@ -1,0 +1,20 @@
+{
+  "createTime": "2026-12-25T17:39:41.773818560Z",
+  "destroyScheduledDuration": "2592000s",
+  "name": "projects/cgep-lab-b2ebd1/locations/us-central1/keyRings/dev-data-b2ebd1-ring/cryptoKeys/dev-data-b2ebd1-key",
+  "nextRotationTime": "2027-03-25T17:39:41.466530Z",
+  "primary": {
+    "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+    "createTime": "2026-12-25T17:39:41.773818560Z",
+    "generateTime": "2026-12-25T17:39:41.773818560Z",
+    "name": "projects/cgep-lab-b2ebd1/locations/us-central1/keyRings/dev-data-b2ebd1-ring/cryptoKeys/dev-data-b2ebd1-key/cryptoKeyVersions/1",
+    "protectionLevel": "SOFTWARE",
+    "state": "ENABLED"
+  },
+  "purpose": "ENCRYPT_DECRYPT",
+  "rotationPeriod": "7776000s",
+  "versionTemplate": {
+    "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+    "protectionLevel": "SOFTWARE"
+  }
+}
