@@ -10,6 +10,7 @@ The idea is simple: instead of checking for compliance after something is built,
 |---|---|---|---|
 | **2.3** | A secure storage bucket with encryption, access logging and public access blocked | AWS | [Write-up](terraform/primitives/compliant-s3/README.md) · [Code](terraform/primitives/compliant-s3) · [Evidence](evidence/lab-2-3) |
 | **2.4** | A reusable module that applies the same security controls to every bucket it creates | Google Cloud | [Write-up](terraform/modules/compliant-gcs-bucket/README.md) · [Code](terraform/modules/compliant-gcs-bucket) · [Evidence](evidence/lab-2-4) |
+| **2.5** | A locked vault that stores compliance evidence and refuses normal deletion | AWS | [Write-up](terraform/primitives/evidence-vault/README.md) · [Code](terraform/primitives/evidence-vault) · [Script](scripts/capture-evidence.sh) · [Evidence](evidence/lab-2-5) |
 
 ### Lab 2.3: Compliant S3 bucket on AWS
 
@@ -31,6 +32,14 @@ I built one module and used it for both a dev and a prod configuration. Teams ca
 
 **Controls:** SC-12, SC-13, SC-28, AC-3, AU-11, CM-6
 
+### Lab 2.5: Tamper-resistant evidence vault on AWS
+
+I built a storage vault that locks every file when it is uploaded, and used a script that collects Terraform evidence, records a SHA-256 hash of each file and uploads the bundle.
+
+**Key result:** I tried to delete a locked evidence file with a full-access account, and AWS [refused](evidence/lab-2-5/delete-denied.txt).
+
+**Controls:** AU-9, AU-11, SC-28, AC-3
+
 ## What the controls mean
 
 These IDs come from NIST SP 800-53, a security control catalog used by programs such as FedRAMP.
@@ -39,6 +48,7 @@ These IDs come from NIST SP 800-53, a security control catalog used by programs 
 |---|---|
 | AC-3 | Only authorized people and systems get access |
 | AU-3 / AU-6 | Activity is logged with useful detail and can be reviewed |
+| AU-9 | Logs and evidence are protected from changes and deletion |
 | AU-11 | Records are kept for a required period |
 | CM-6 | Systems use approved, consistent settings |
 | SC-12 / SC-13 | Encryption keys are managed properly and strong encryption is used |
